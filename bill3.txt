@@ -1,0 +1,3 @@
+Total bill: 20000
+Insurance paid: 15000
+Already paid: 10000

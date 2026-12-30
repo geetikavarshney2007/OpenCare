@@ -1,0 +1,9 @@
+.env
+node_modules
+checkpoint-*
+draft-*
+upload-*
+seen-bills.json
+*.tmp
+agent.backup.mts
+patch.cjs

@@ -1,0 +1,8 @@
+City Hospital
+Bill No: CH-104
+Date: 2026-12-20
+Patient: Neha Singh
+Room charges: 60000
+Total: 60000
+Insurance: 10000
+Paid: 5000
