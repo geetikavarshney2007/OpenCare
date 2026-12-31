@@ -46,3 +46,7 @@ Resume test: press Ctrl+C during step 2, then run the same command again.
 ## Limitations
 
 Bills are text only. The checks catch inconsistencies but cannot prove a bill is real, so every request stays "admin verification pending".
+
+## Tracing
+
+Each agent step is traced in Future AGI.
