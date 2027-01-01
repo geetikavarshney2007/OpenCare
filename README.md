@@ -35,7 +35,11 @@ Requires Node.js 26 (tested on Ubuntu in WSL) and a Gemini API key.
 
 Web page at http://localhost:3000
 
-    node --env-file=.env server.mjs
+    ADMIN_KEY=choose_a_password node --env-file=.env site.mjs
+
+Admin page: http://localhost:3000/admin?key=choose_a_password
+
+Patients upload a bill, the admin approves it, NGOs donate by QR, and the admin confirms each payment before the remaining amount drops.
 
 Command line
 
@@ -45,7 +49,7 @@ Resume test: press Ctrl+C during step 2, then run the same command again.
 
 ## Limitations
 
-Bills are text only. The checks catch inconsistencies but cannot prove a bill is real, so every request stays "admin verification pending".
+The website accepts photo, PDF or text bills; the command line takes text only. The checks catch inconsistencies but cannot prove a bill is real, so every request stays "admin verification pending".
 
 ## Tracing
 
