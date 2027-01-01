@@ -126,7 +126,7 @@ function runAgent(text) {
     if (fs.existsSync(`draft-${id}.txt`)) return ok({ id, draft: fs.readFileSync(`draft-${id}.txt`, "utf8") });
     console.log(out, errOut);
     no(Object.assign(new Error((out.match(/error: '([^']*)'/) || [])[1] || err?.message || "The agent did not create a draft"), { log: out + errOut }));
-  }));
+  }).stdout.pipe(process.stdout));
 }
 
 const TYPES = { txt: "text/plain; charset=utf-8", jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp", pdf: "application/pdf" };
@@ -187,7 +187,9 @@ http.createServer(async (req, res) => {
       const ext = String(file?.name || "").split(".").pop().toLowerCase();
       if (!TYPES[ext]) return view("patient", "Please upload a jpg, png, webp, pdf or txt file");
       const buf = Buffer.from(await file.arrayBuffer());
-      const text = await retry(() => billText(buf, ext));
+      const tf = `uploads/${sha(buf)}.text.txt`;
+      if (!fs.existsSync(tf)) fs.writeFileSync(tf, await retry(() => billText(buf, ext)));
+      const text = fs.readFileSync(tf, "utf8");
       const { id, draft } = await retry(() => runAgent(text));
       if (db.cases.some((c) => c.id === id)) return view("patient", "This bill has already been uploaded");
       const due = Number((/Help needed: Rs (\d+(\.\d+)?)/.exec(draft) || [])[1]);
