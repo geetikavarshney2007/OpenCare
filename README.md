@@ -54,3 +54,5 @@ The website accepts photo, PDF or text bills; the command line takes text only. 
 ## Tracing
 
 Each agent step is traced in Future AGI.
+
+Live demo: https://opencare-sufy.onrender.com
