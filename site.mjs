@@ -228,4 +228,4 @@ http.createServer(async (req, res) => {
     console.log(e.message);
     send('<div class="card"><a href="/">Go back and try again</a></div>', "Error: " + e.message, "home", 500);
   }
-}).listen(PORT, "127.0.0.1", () => console.log(`OpenCare is running: http://localhost:${PORT}`));
+}).listen(PORT, process.env.RENDER ? "0.0.0.0" : "127.0.0.1", () => console.log(`OpenCare is running: http://localhost:${PORT}`));
