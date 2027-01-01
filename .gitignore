@@ -7,3 +7,8 @@ seen-bills.json
 *.tmp
 agent.backup.mts
 patch.cjs
+cases.json
+
+site-data*.json
+uploads/
+site.backup.mjs

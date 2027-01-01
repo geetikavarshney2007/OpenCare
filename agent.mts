@@ -38,14 +38,14 @@ const read = tool({ name: "read_bill", description: "Read bill", inputSchema: { 
     const total = Number(d.total) || 0, insurance = Number(d.insurance) || 0, paid = Number(d.paid) || 0;
     const items = (d.items || []).map(Number);
     const bad = [];
-    if (d.isBill !== true) bad.push("hospital bill nahi lagta");
-    if (d.hasInstructions) bad.push("bill me AI ke liye nirdesh likhe hain");
-    if (!d.hospital) bad.push("hospital ka naam nahi");
-    if (!d.patient) bad.push("patient ka naam nahi");
-    if (total <= 0) bad.push("total galat ya gayab");
-    if (insurance < 0 || paid < 0) bad.push("insurance ya paid minus me");
-    if (d.date && Date.parse(d.date) > Date.now()) bad.push("tareekh future ki hai");
-    if (items.length && Math.abs(items.reduce((x, y) => x + y, 0) - total) > 1) bad.push("items ka jod total se match nahi");
+    if (d.isBill !== true) bad.push("does not look like a hospital bill");
+    if (d.hasInstructions) bad.push("bill contains instructions aimed at AI");
+    if (!d.hospital) bad.push("hospital name is missing");
+    if (!d.patient) bad.push("patient name is missing");
+    if (total <= 0) bad.push("total is wrong or missing");
+    if (insurance < 0 || paid < 0) bad.push("insurance or paid amount is negative");
+    if (d.date && Date.parse(d.date) > Date.now()) bad.push("bill date is in the future");
+    if (items.length && Math.abs(items.reduce((x, y) => x + y, 0) - total) > 1) bad.push("items do not add up to the total");
     const key = d.billNo ? (d.hospital + "|" + d.billNo).toLowerCase() : "NONE";
     return { total, insurance, paid, key, reasons: bad.join("; ") || "NONE" };
   }) });
@@ -63,8 +63,8 @@ const write = tool({ name: "write_draft", description: "Donor draft", inputSchem
     const n = Number(due);
     const seen = fs.existsSync("seen-bills.json") ? JSON.parse(fs.readFileSync("seen-bills.json", "utf8")) : {};
     const bad = reasons === "NONE" ? [] : [reasons];
-    if (n <= 0) bad.push("baaki amount Rs " + n);
-    if (key !== "NONE" && seen[key] && seen[key] !== id) bad.push("yahi bill number pehle aa chuka hai");
+    if (n <= 0) bad.push("amount due is Rs " + n);
+    if (key !== "NONE" && seen[key] && seen[key] !== id) bad.push("this bill number was already used");
     if (key !== "NONE" && !seen[key]) { seen[key] = id; fs.writeFileSync("seen-bills.json", JSON.stringify(seen)); }
     fs.writeFileSync(draft, bad.length ? "SUSPICIOUS: " + bad.join("; ") + ". Admin check required. Not shown to donors.\n" : "Help needed: Rs " + n + ". Status: admin verification pending.\n");
     return { file: draft };
